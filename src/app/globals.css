@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  /* Breakpoints from the original design: mobile <= 700px,
+     tablet 701-1100px, desktop above that. */
+  --breakpoint-tablet: 701px;
+  --breakpoint-wide: 1101px;
+
+  --color-paper: #f8f6f3;
+  --color-ink: #171717;
+  --color-hero: #dcd5cc;
+  --color-story: #ebe6df;
+  --color-tile: #efedeb;
+  --color-muted: #666666;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
