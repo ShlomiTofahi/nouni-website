@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "הצהרת נגישות | NOUNI",
-  description: "הצהרת הנגישות של אתר NOUNI.",
+  title: "הצהרת נגישות",
+  description: "הצהרת הנגישות של אתר NOUNI לבגדי תינוקות ובייסיק.",
+  alternates: { canonical: "/accessibility" },
 };
 
 export default function AccessibilityPage() {

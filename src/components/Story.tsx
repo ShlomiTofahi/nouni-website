@@ -4,6 +4,7 @@ export default function Story() {
   return (
     <section
       id="story"
+      aria-labelledby="story-heading"
       className="grid items-center bg-story tablet:grid-cols-[58%_42%]"
     >
       <Image
@@ -15,7 +16,7 @@ export default function Story() {
         className="block aspect-[4/3] w-full object-cover tablet:aspect-auto tablet:h-auto"
       />
       <div className="p-[30px] tablet:p-[8%] wide:p-[12%]">
-        <h2 className="m-0 mb-[15px] text-left text-[clamp(28px,4vw,48px)] font-normal tracking-[-0.035em]">
+        <h2 id="story-heading" className="m-0 mb-[15px] text-left text-[clamp(28px,4vw,48px)] font-normal tracking-[-0.035em]">
           Details
           <br />
           matter.

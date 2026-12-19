@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "מדיניות פרטיות | NOUNI",
-  description: "מדיניות הפרטיות של אתר NOUNI.",
+  title: "מדיניות פרטיות",
+  description: "מדיניות הפרטיות של אתר NOUNI לבגדי תינוקות ובייסיק.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

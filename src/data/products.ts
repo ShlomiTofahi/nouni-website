@@ -16,7 +16,7 @@ export const products: Product[] = [
     image: "/images/raglan-white-red-grey.jpg",
     imageWidth: 1050,
     imageHeight: 1400,
-    alt: "The Raglan Romper — White / Red",
+    alt: "Baby wearing the NOUNI Raglan Romper in white and red",
   },
   {
     id: "stripe-black-white",
@@ -25,7 +25,7 @@ export const products: Product[] = [
     image: "/images/stripe-black-white-grey.jpg",
     imageWidth: 1199,
     imageHeight: 1599,
-    alt: "The Stripe Romper — Black / White",
+    alt: "Baby wearing the NOUNI Stripe Romper in black and white",
   },
   {
     id: "layered-grey-melange",
@@ -34,7 +34,7 @@ export const products: Product[] = [
     image: "/images/layered-grey-melange-grey.jpg",
     imageWidth: 1050,
     imageHeight: 1400,
-    alt: "The Layered Romper — Grey Melange",
+    alt: "Baby wearing the NOUNI Layered Romper in grey melange",
   },
   {
     id: "raglan-blue-navy",
@@ -43,6 +43,6 @@ export const products: Product[] = [
     image: "/images/raglan-blue-navy-grey.jpg",
     imageWidth: 1050,
     imageHeight: 1400,
-    alt: "The Raglan Romper — Blue / Navy",
+    alt: "Baby wearing the NOUNI Raglan Romper in blue and navy",
   },
 ];

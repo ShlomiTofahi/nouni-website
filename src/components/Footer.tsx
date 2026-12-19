@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 
 const customerServiceLinks = ["משלוחים ואספקה", "החלפות והחזרות", "יצירת קשר"];
 const infoLinks = [
@@ -29,12 +30,12 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-[18px] gap-y-[30px] tablet:gap-8 wide:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           <div className="col-span-2 tablet:col-auto">
             <div className="text-center">
-              <a
-                href="#"
+              <Link
+                href="/" aria-label="NOUNI — home"
                 className="mb-3 inline-block indent-[0.24em] text-[28px] font-medium tracking-[0.24em] wide:text-[34px]"
               >
                 NOUNI
-              </a>
+              </Link>
               <p dir="ltr" className="mb-[14px] text-center leading-[1.6] text-[#555]">
                 A little more than basic.
               </p>
@@ -96,13 +97,13 @@ export default function Footer() {
             <h3 className="mb-[18px] text-sm font-semibold">מידע נוסף</h3>
             <div className="flex flex-col items-start gap-3">
               {infoLinks.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   className="text-right hover:underline"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

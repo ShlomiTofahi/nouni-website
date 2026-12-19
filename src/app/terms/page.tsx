@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "תקנון האתר | NOUNI",
-  description: "תקנון ותנאי השימוש באתר NOUNI.",
+  title: "תקנון האתר",
+  description: "תקנון ותנאי השימוש באתר NOUNI לבגדי תינוקות ובייסיק.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

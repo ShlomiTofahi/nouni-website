@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const navLinks = [
   { label: "NEW IN", href: "#collection" },
@@ -61,12 +62,12 @@ export default function Header({ query, onQueryChange }: HeaderProps) {
           ))}
         </nav>
 
-        <a
-          href="#"
+        <Link
+          href="/" aria-label="NOUNI — home"
           className="text-[clamp(19px,5vw,25px)] font-medium tracking-[0.18em] text-inherit no-underline hover:underline tablet:text-[34px] tablet:tracking-[0.24em]"
         >
           NOUNI
-        </a>
+        </Link>
 
         <div className="flex justify-end gap-0 tablet:gap-2">
           <button
