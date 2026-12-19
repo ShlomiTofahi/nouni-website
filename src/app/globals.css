@@ -30,6 +30,15 @@ body {
   outline-offset: 3px;
 }
 
+/* Keep the focus indicator aligned with an input's own border. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
