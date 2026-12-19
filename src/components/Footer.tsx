@@ -3,7 +3,11 @@
 import { useRef, useState } from "react";
 
 const customerServiceLinks = ["משלוחים ואספקה", "החלפות והחזרות", "יצירת קשר"];
-const infoLinks = ["תקנון האתר", "מדיניות פרטיות", "הצהרת נגישות"];
+const infoLinks = [
+  { href: "/terms", label: "תקנון האתר" },
+  { href: "/privacy", label: "מדיניות פרטיות" },
+  { href: "/accessibility", label: "הצהרת נגישות" },
+];
 
 export default function Footer() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -90,14 +94,13 @@ export default function Footer() {
             <h3 className="mb-[18px] text-sm font-semibold">מידע נוסף</h3>
             <div className="flex flex-col items-start gap-3">
               {infoLinks.map((link) => (
-                <button
-                  key={link}
-                  type="button"
-                  onClick={() => openInfo(link)}
-                  className="cursor-pointer p-0 text-right font-[inherit] hover:underline"
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-right hover:underline"
                 >
-                  {link}
-                </button>
+                  {link.label}
+                </a>
               ))}
             </div>
           </div>
