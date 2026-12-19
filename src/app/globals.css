@@ -35,3 +35,55 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Floating accessibility toolbar settings */
+html.a11y-contrast body,
+html.a11y-contrast #site-content :where(main, header, footer, section, article, div) {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+html.a11y-contrast #site-content :where(p, h1, h2, h3, span, li, label) {
+  color: #fff !important;
+}
+
+html.a11y-contrast #site-content a {
+  color: #ffe45c !important;
+}
+
+html.a11y-contrast #site-content :where(button, input) {
+  border-color: #fff !important;
+}
+
+html.a11y-underline-links #site-content a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.2em;
+}
+
+html.a11y-readable-font body {
+  font-family: Arial, Helvetica, sans-serif !important;
+  letter-spacing: 0.02em;
+}
+
+html.a11y-readable-font #site-content :where(p, li) {
+  line-height: 1.8 !important;
+}
+
+html.a11y-stop-animations {
+  scroll-behavior: auto !important;
+}
+
+html.a11y-stop-animations *,
+html.a11y-stop-animations *::before,
+html.a11y-stop-animations *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.a11y-big-cursor,
+html.a11y-big-cursor * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42' viewBox='0 0 42 42'%3E%3Cpath d='M8 3l24 17-13 2-6 12z' fill='%23171717' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+      4 3,
+    auto !important;
+}
