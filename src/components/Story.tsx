@@ -20,7 +20,7 @@ export default function Story() {
           <br />
           matter.
         </h2>
-        <p className="leading-normal">
+        <p className="m-0 mb-6 leading-normal tablet:mb-8">
           Thoughtfully designed basics
           <br />
           for little ones.
