@@ -28,15 +28,17 @@ export default function Footer() {
       >
         <div className="grid grid-cols-2 gap-x-[18px] gap-y-[30px] tablet:gap-8 wide:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           <div className="col-span-2 tablet:col-auto">
-            <a
-              href="#"
-              className="mb-3 inline-block text-[28px] font-medium tracking-[0.24em] wide:text-[34px]"
-            >
-              NOUNI
-            </a>
-            <p dir="ltr" className="mb-[14px] text-right leading-[1.6] text-[#555]">
-              A little more than basic.
-            </p>
+            <div className="text-center">
+              <a
+                href="#"
+                className="mb-3 inline-block indent-[0.24em] text-[28px] font-medium tracking-[0.24em] wide:text-[34px]"
+              >
+                NOUNI
+              </a>
+              <p dir="ltr" className="mb-[14px] text-center leading-[1.6] text-[#555]">
+                A little more than basic.
+              </p>
+            </div>
             <h3 className="mb-[18px] text-sm font-semibold">עקבו אחרינו</h3>
             <div className="flex flex-wrap gap-3">
               <button
