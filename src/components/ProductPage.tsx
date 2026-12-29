@@ -24,16 +24,15 @@ type CartItem = { color: number; size: string; qty: number };
 function Photo({
   product,
   color,
-  shot,
+  crop = "full",
   className = "",
 }: {
   product: ProductPageConfig;
   color: number;
-  shot?: number;
+  crop?: "full" | "neck" | "snaps";
   className?: string;
 }) {
   const c = product.colors[color] ?? product.colors[0];
-  const crop = shot === undefined ? "full" : product.shots[shot].crop;
   if (product.cropStyle === "flat") {
     const imgClass =
       crop === "neck"
@@ -101,7 +100,9 @@ export default function ProductPage({
       ? initialColor
       : 0;
   const [color, setColor] = useState(startColor);
-  const [shot, setShot] = useState(startColor);
+  /* Index into the selected color's own gallery shots (see below),
+     never into the full shots list. */
+  const [shot, setShot] = useState(0);
   const [chosenSize, setChosenSize] = useState("");
   const [sizeError, setSizeError] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -121,15 +122,26 @@ export default function ProductPage({
     query.trim().toLowerCase(),
   );
 
+  /* Gallery shows only the selected color (Shlomi, 2026-12-29: no
+     switching color from the thumbnails under a color's images).
+     Shots without a color are close-up crops of whichever color is
+     selected. Color changes only via the color selector. */
+  const galleryShots = product.shots.filter(
+    (s) => s.color === undefined || s.color === color,
+  );
+  const currentShotIndex =
+    shot >= 0 && shot < galleryShots.length ? shot : 0;
+  const currentShot = galleryShots[currentShotIndex];
+
   const selectPhoto = (nextShot: number) => {
-    setShot(nextShot);
-    const shotColor = product.shots[nextShot].color;
-    if (shotColor !== undefined) setColor(shotColor);
+    if (nextShot >= 0 && nextShot < galleryShots.length)
+      setShot(nextShot);
   };
 
   const selectColor = (nextColor: number) => {
+    if (nextColor < 0 || nextColor >= product.colors.length) return;
     setColor(nextColor);
-    setShot(nextColor);
+    setShot(0);
   };
 
   const showInfo = (title: string, text: string) => {
@@ -248,25 +260,25 @@ export default function ProductPage({
             <Photo
               product={product}
               color={color}
-              shot={shot}
+              crop={currentShot?.crop}
               className="aspect-[4/5] tablet:aspect-[3/4]"
             />
           </button>
           <div className="flex justify-center gap-2 px-4 tablet:justify-start tablet:px-0 wide:order-1 wide:flex-col wide:gap-3 wide:pt-3">
-            {product.shots.map((s, i) => (
+            {galleryShots.map((s, i) => (
               <button
-                key={i}
+                key={`${color}-${i}`}
                 type="button"
-                aria-label={s.label}
-                aria-pressed={shot === i}
+                aria-label={`${s.label} — ${(product.colors[color] ?? product.colors[0]).he}`}
+                aria-pressed={currentShotIndex === i}
                 onClick={() => selectPhoto(i)}
                 className={`block w-[19%] max-w-[72px] min-w-0 p-0 tablet:max-w-[90px] wide:w-full wide:max-w-none ${
-                  shot === i
+                  currentShotIndex === i
                     ? "border-2 border-[#171717]"
                     : "border border-transparent"
                 }`}
               >
-                <Photo product={product} color={product.shots[i].color ?? color} shot={i} />
+                <Photo product={product} color={color} crop={s.crop} />
               </button>
             ))}
           </div>
@@ -570,7 +582,7 @@ export default function ProductPage({
         <Photo
           product={product}
           color={color}
-          shot={shot}
+          crop={currentShot?.crop}
           className="mx-auto max-h-[78dvh] max-w-full"
         />
       </dialog>
