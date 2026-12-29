@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 
 const navLinks = [
-  { label: "NEW IN", href: "#collection" },
-  { label: "SHOP ALL", href: "#collection" },
-  { label: "ROMPERS", href: "#collection" },
-  { label: "ABOUT", href: "#story" },
+  { label: "NEW IN", href: "/#collection" },
+  { label: "SHOP ALL", href: "/#collection" },
+  { label: "ROMPERS", href: "/#collection" },
+  { label: "ABOUT", href: "/#story" },
 ];
 
 const iconButtonClass =
@@ -19,12 +19,22 @@ const iconClass =
 type HeaderProps = {
   query: string;
   onQueryChange: (query: string) => void;
+  cartQty: number;
+  onBagClick: () => void;
+  searchHits: { id: string; label: string; href: string }[];
 };
 
-export default function Header({ query, onQueryChange }: HeaderProps) {
+/* The one site header, rendered once by SiteShell from the root
+   layout — identical on every page. */
+export default function Header({
+  query,
+  onQueryChange,
+  cartQty,
+  onBagClick,
+  searchHits,
+}: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [bagMessageOpen, setBagMessageOpen] = useState(false);
 
   return (
     <>
@@ -34,7 +44,7 @@ export default function Header({ query, onQueryChange }: HeaderProps) {
           aria-label="Menu"
           aria-expanded={menuOpen}
           aria-controls="primary-nav"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => { setMenuOpen((open) => !open); setSearchOpen(false); }}
           className={`${iconButtonClass} justify-self-start wide:hidden`}
         >
           <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
@@ -51,14 +61,14 @@ export default function Header({ query, onQueryChange }: HeaderProps) {
           }
         >
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
               className="text-inherit no-underline hover:underline"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -75,7 +85,7 @@ export default function Header({ query, onQueryChange }: HeaderProps) {
             aria-label="Search"
             aria-expanded={searchOpen}
             aria-controls="search"
-            onClick={() => setSearchOpen((open) => !open)}
+            onClick={() => { setSearchOpen((open) => !open); setMenuOpen(false); }}
             className={iconButtonClass}
           >
             <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
@@ -86,13 +96,15 @@ export default function Header({ query, onQueryChange }: HeaderProps) {
           <button
             type="button"
             aria-label="Shopping bag"
-            aria-expanded={bagMessageOpen}
-            onClick={() => setBagMessageOpen((open) => !open)}
+            onClick={onBagClick}
             className={iconButtonClass}
           >
             <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
               <path d="M4 7h16l1 15H3zM8 9V5a4 4 0 0 1 8 0v4" />
             </svg>
+            {cartQty > 0 && (
+              <span className="min-w-3 text-[11px]">{cartQty}</span>
+            )}
           </button>
         </div>
       </header>
@@ -108,16 +120,25 @@ export default function Header({ query, onQueryChange }: HeaderProps) {
             autoFocus
             className="w-full border border-[#aaaaaa] p-3"
           />
+          {query.trim() &&
+            (searchHits.length > 0 ? (
+              <ul className="m-0 list-none p-0">
+                {searchHits.map((hit) => (
+                  <li key={hit.id}>
+                    <Link
+                      href={hit.href}
+                      onClick={() => setSearchOpen(false)}
+                      className="block border-b border-[#ddd] py-3 text-inherit no-underline hover:underline"
+                    >
+                      {hit.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="m-0 py-3 text-sm">No products found.</p>
+            ))}
         </div>
-      )}
-
-      {bagMessageOpen && (
-        <p
-          role="status"
-          className="m-0 bg-white px-[4%] py-4 text-center text-sm"
-        >
-          Shopping bag is empty. This is a design preview.
-        </p>
       )}
     </>
   );

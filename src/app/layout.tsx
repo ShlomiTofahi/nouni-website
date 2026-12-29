@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 import FocusModality from "@/components/FocusModality";
+import SiteShell from "@/components/SiteShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -73,7 +74,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div id="site-content">{children}</div>
+        <div id="site-content">
+          {/* Header/footer/search/bag render once here, never per page. */}
+          <SiteShell>{children}</SiteShell>
+        </div>
         <FocusModality />
         <AccessibilityWidget />
       </body>

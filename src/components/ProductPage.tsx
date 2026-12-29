@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState } from "react";
-import Footer from "./Footer";
+import { useSite } from "./SiteShell";
 import {
   raglanProduct,
   type ProductPageConfig,
@@ -18,8 +17,6 @@ import {
  */
 
 const sizes = ["0–3", "3–6", "6–12", "12–18", "18–24"];
-
-type CartItem = { color: number; size: string; qty: number };
 
 function Photo({
   product,
@@ -77,14 +74,10 @@ function Photo({
   );
 }
 
-const iconClass =
-  "h-[23px] w-[23px] fill-none stroke-current [stroke-width:1.5] tablet:h-[27px] tablet:w-[27px]";
 const iconButtonClass =
   "inline-flex min-h-11 min-w-[38px] cursor-pointer items-center justify-center p-1 tablet:min-w-11 tablet:p-1.5";
 const dialogClass =
   "w-[min(90vw,460px)] border border-[#ddd] bg-white p-[25px] text-[#171717] backdrop:bg-black/30";
-const drawerClass =
-  "h-dvh max-h-dvh w-[min(420px,100vw)] max-w-[100vw] border-0 p-5 backdrop:bg-black/30 tablet:p-[26px]";
 const solidClass =
   "w-full cursor-pointer bg-[#171717] px-4 py-3 whitespace-nowrap text-white hover:bg-[#333]";
 
@@ -105,22 +98,13 @@ export default function ProductPage({
   const [shot, setShot] = useState(0);
   const [chosenSize, setChosenSize] = useState("");
   const [sizeError, setSizeError] = useState("");
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [query, setQuery] = useState("");
+  const { addToCart: addToSiteCart, openCart } = useSite();
   const [infoTitle, setInfoTitle] = useState("");
   const [infoText, setInfoText] = useState("");
 
   const infoRef = useRef<HTMLDialogElement>(null);
-  const menuRef = useRef<HTMLDialogElement>(null);
-  const searchRef = useRef<HTMLDialogElement>(null);
-  const cartRef = useRef<HTMLDialogElement>(null);
   const zoomRef = useRef<HTMLDialogElement>(null);
   const sizesRef = useRef<HTMLDivElement>(null);
-
-  const cartQty = cart.reduce((n, item) => n + item.qty, 0);
-  const searchHit = product.searchTerms.includes(
-    query.trim().toLowerCase(),
-  );
 
   /* Gallery shows only the selected color (Shlomi, 2026-12-29: no
      switching color from the thumbnails under a color's images).
@@ -145,9 +129,7 @@ export default function ProductPage({
   };
 
   const showInfo = (title: string, text: string) => {
-    [menuRef, searchRef, cartRef, zoomRef].forEach((ref) =>
-      ref.current?.close(),
-    );
+    zoomRef.current?.close();
     setInfoTitle(title);
     setInfoText(text);
     infoRef.current?.showModal();
@@ -159,28 +141,19 @@ export default function ProductPage({
       sizesRef.current?.querySelector("button")?.focus();
       return;
     }
-    setCart((items) => {
-      const line = items.find(
-        (item) => item.color === color && item.size === chosenSize,
-      );
-      if (line) {
-        return items.map((item) =>
-          item === line ? { ...item, qty: item.qty + 1 } : item,
-        );
-      }
-      return [...items, { color, size: chosenSize, qty: 1 }];
+    const c = product.colors[color] ?? product.colors[0];
+    addToSiteCart({
+      key: `${product.name}-${color}-${chosenSize}`,
+      productName: product.name,
+      price: product.price,
+      colorHe: c.he,
+      size: chosenSize,
+      imageSrc: c.src,
+      imageWidth: c.width,
+      imageHeight: c.height,
     });
-    cartRef.current?.showModal();
+    openCart();
   };
-
-  const changeQty = (index: number, delta: number) =>
-    setCart((items) =>
-      items
-        .map((item, i) =>
-          i === index ? { ...item, qty: item.qty + delta } : item,
-        )
-        .filter((item) => item.qty > 0),
-    );
 
   const dialogHead = (title: React.ReactNode) => (
     <div className="mb-[22px] flex items-center justify-between gap-4">
@@ -198,53 +171,7 @@ export default function ProductPage({
   );
 
   return (
-    <div className="bg-white text-[#171717]">
-      <header className="grid h-[65px] grid-cols-[1fr_auto_1fr] items-center border-b border-[#ddd] bg-white px-[10px] tablet:h-[72px] tablet:px-[3.5%] wide:h-[88px]">
-        <button
-          type="button"
-          aria-label="פתיחת תפריט"
-          onClick={() => menuRef.current?.showModal()}
-          className={`${iconButtonClass} justify-self-start`}
-        >
-          <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
-            <path d="M3 5h18M3 12h18M3 19h18" />
-          </svg>
-        </button>
-        <Link
-          href="/"
-          lang="en"
-          aria-label="NOUNI"
-          className="text-[25px] leading-none font-medium tracking-[0.2em] tablet:text-[clamp(26px,3.3vw,48px)] tablet:tracking-[0.24em]"
-        >
-          NOUNI
-        </Link>
-        <div className="flex justify-end gap-0 tablet:gap-5">
-          <button
-            type="button"
-            aria-label="חיפוש"
-            onClick={() => searchRef.current?.showModal()}
-            className={iconButtonClass}
-          >
-            <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
-              <circle cx="10" cy="10" r="7" />
-              <path d="m15.2 15.2 6 6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            aria-label="סל קניות"
-            onClick={() => cartRef.current?.showModal()}
-            className={iconButtonClass}
-          >
-            <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
-              <path d="M4 7h16l1 15H3zM8 8V5a4 4 0 0 1 8 0v3" />
-            </svg>
-            {cartQty > 0 && (
-              <span className="min-w-3 text-[11px]">{cartQty}</span>
-            )}
-          </button>
-        </div>
-      </header>
+    <div className="bg-paper text-ink">
 
       <main
         id="product"
@@ -412,8 +339,6 @@ export default function ProductPage({
         </section>
       </main>
 
-      <Footer />
-
       <dialog ref={infoRef} dir="rtl" className={`${dialogClass} m-auto`}>
         {dialogHead(
           <h2 className="text-[22px] font-medium">{infoTitle}</h2>,
@@ -424,154 +349,6 @@ export default function ProductPage({
             סגירה
           </button>
         </form>
-      </dialog>
-
-      <dialog ref={menuRef} className={`${drawerClass} mr-auto ml-0`}>
-        {dialogHead(
-          <span className="text-[27px] font-medium tracking-[0.24em]">
-            NOUNI
-          </span>,
-        )}
-        <div className="mt-10 grid gap-6 text-[22px]">
-          {["NEW IN", "SHOP ALL", "OUR STORY", "CONTACT US"].map(
-            (section) => (
-              <button
-                key={section}
-                type="button"
-                onClick={() =>
-                  showInfo(section, "עמוד זה יחובר לאתר המלא.")
-                }
-                className="cursor-pointer p-0 text-left"
-              >
-                {section}
-              </button>
-            ),
-          )}
-          <button
-            type="button"
-            aria-label="Instagram"
-            onClick={() =>
-              showInfo(
-                "Instagram",
-                "הקישור ותוכן העמוד יתווספו לפני עליית החנות לאוויר.",
-              )
-            }
-            className="cursor-pointer justify-self-start p-0"
-          >
-            <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r=".7" />
-            </svg>
-          </button>
-          <small className="text-sm text-[#777]">
-            A little more than basic.
-          </small>
-        </div>
-      </dialog>
-
-      <dialog ref={searchRef} dir="rtl" className={`${dialogClass} m-auto`}>
-        {dialogHead(<h2 className="text-[22px] font-medium">חיפוש</h2>)}
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="חפשו פריט"
-          aria-label="חיפוש פריט"
-          className="w-full border border-[#aaa] p-3"
-        />
-        {searchHit ? (
-          <button
-            type="button"
-            dir="ltr"
-            onClick={() => {
-              searchRef.current?.close();
-              document
-                .getElementById("product")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="mt-[15px] w-full cursor-pointer border-b border-[#ddd] py-[15px] text-left"
-          >
-            {product.name} — ₪{product.price}
-          </button>
-        ) : (
-          <p>לא נמצאו פריטים.</p>
-        )}
-      </dialog>
-
-      <dialog ref={cartRef} dir="rtl" className={`${drawerClass} mr-0 ml-auto`}>
-        {dialogHead(
-          <h2 className="text-[22px] font-medium">סל הקניות</h2>,
-        )}
-        {cart.length === 0 ? (
-          <p>סל הקניות שלך ריק.</p>
-        ) : (
-          <>
-            {cart.map((item, i) => (
-              <div
-                key={`${item.color}-${item.size}`}
-                className="grid grid-cols-[85px_1fr] gap-[15px] border-b border-[#ddd] py-4"
-              >
-                <Photo product={product} color={item.color} />
-                <div>
-                  <p dir="ltr" className="mb-[7px] text-right text-sm">
-                    {product.name}
-                  </p>
-                  <p className="mb-[7px] text-sm">
-                    {product.colors[item.color].he} | {item.size} חודשים
-                  </p>
-                  <p className="mb-[7px] text-sm">₪{item.qty * product.price}</p>
-                  <div className="flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      aria-label="הפחתת כמות"
-                      onClick={() => changeQty(i, -1)}
-                      className="min-h-[30px] min-w-[30px] cursor-pointer border border-[#ddd]"
-                    >
-                      −
-                    </button>
-                    <span>{item.qty}</span>
-                    <button
-                      type="button"
-                      aria-label="הגדלת כמות"
-                      onClick={() => changeQty(i, 1)}
-                      className="min-h-[30px] min-w-[30px] cursor-pointer border border-[#ddd]"
-                    >
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCart((items) =>
-                          items.filter((_, index) => index !== i),
-                        )
-                      }
-                      className="cursor-pointer p-0 text-[13px] underline"
-                    >
-                      הסרה
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-            <div className="my-[22px] flex justify-between text-[18px]">
-              <span>סכום ביניים</span>
-              <span>₪{cartQty * product.price}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() =>
-                showInfo(
-                  "מעבר לתשלום",
-                  "זוהי הדמיה בלבד. מערכת סליקה והזמנות תחובר באתר המלא.",
-                )
-              }
-              className={solidClass}
-            >
-              מעבר לתשלום
-            </button>
-          </>
-        )}
       </dialog>
 
       <dialog

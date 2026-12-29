@@ -1,15 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { products } from "@/data/products";
 import Collection from "./Collection";
-import Footer from "./Footer";
-import Header from "./Header";
 import Hero from "./Hero";
+import { useSite } from "./SiteShell";
 import Story from "./Story";
 
+/* Home content only — header/footer come from SiteShell in the
+   root layout. Search query is shared from the header. */
 export default function Storefront() {
-  const [query, setQuery] = useState("");
+  const { query } = useSite();
 
   const visibleProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -20,14 +21,10 @@ export default function Storefront() {
   }, [query]);
 
   return (
-    <>
-      <Header query={query} onQueryChange={setQuery} />
-      <main>
-        <Hero />
-        <Collection products={visibleProducts} query={query} />
-        <Story />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+      <Collection products={visibleProducts} query={query} />
+      <Story />
+    </main>
   );
 }

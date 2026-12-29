@@ -20,21 +20,7 @@ const legalLinks = [
 
 export default function LegalPage({ title, intro, sections }: LegalPageProps) {
   return (
-    <main dir="rtl" lang="he" className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-[#d9d5cf] px-5 py-5 tablet:px-[4%]">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
-          <Link
-            href="/"
-            dir="ltr"
-            className="text-2xl font-medium tracking-[0.24em] hover:underline"
-          >
-            NOUNI
-          </Link>
-          <Link href="/" className="text-sm hover:underline">
-            חזרה לאתר
-          </Link>
-        </div>
-      </header>
+    <main dir="rtl" lang="he" className="bg-paper text-ink">
 
       <article className="mx-auto max-w-4xl px-5 py-10 tablet:px-[4%] tablet:py-16">
         <h1 className="mb-4 text-4xl font-medium tracking-[-0.03em] tablet:text-5xl">

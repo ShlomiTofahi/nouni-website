@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "יצירת קשר",
@@ -19,23 +17,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <main dir="rtl" lang="he" className="min-h-screen bg-[#f8f6f3] text-ink">
-        <header className="border-b border-[#d9d5cf] px-5 py-5 tablet:px-[4%]">
-          <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
-            <Link
-              href="/"
-              dir="ltr"
-              aria-label="NOUNI — home"
-              className="text-2xl font-medium tracking-[0.24em] hover:underline"
-            >
-              NOUNI
-            </Link>
-            <Link href="/" className="text-sm hover:underline">
-              חזרה לאתר
-            </Link>
-          </div>
-        </header>
+      <main dir="rtl" lang="he" className="bg-[#f8f6f3] text-ink">
 
         <section className="mx-auto max-w-2xl px-4 py-8 tablet:px-6 tablet:py-14">
           <div className="bg-[#f1ede6] px-5 py-10 tablet:px-12 tablet:py-14">
@@ -53,7 +35,5 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
   );
 }
