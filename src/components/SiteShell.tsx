@@ -129,7 +129,7 @@ export default function SiteShell({
         dir="rtl"
         lang="he"
         aria-label="סל הקניות"
-        className="mr-0 ml-auto h-dvh max-h-dvh w-[min(420px,100vw)] max-w-[100vw] border-0 p-5 backdrop:bg-black/30 tablet:p-[26px]"
+        className="mr-0 ml-auto h-dvh max-h-dvh w-[min(420px,100vw)] max-w-[100vw] border-0 bg-paper p-5 text-ink backdrop:bg-black/30 tablet:p-[26px]"
       >
         <div className="mb-[22px] flex items-center justify-between gap-4">
           <h2 className="text-[22px] font-medium">סל הקניות</h2>
@@ -146,7 +146,7 @@ export default function SiteShell({
                 key={item.key}
                 className="grid grid-cols-[85px_1fr] gap-[15px] border-b border-[#ddd] py-4"
               >
-                <span className="relative block aspect-[3/4] w-full overflow-hidden bg-[#f2efed]">
+                <span className="relative block aspect-[3/4] w-full overflow-hidden bg-tile">
                   <Image
                     src={item.imageSrc}
                     alt={item.colorHe}

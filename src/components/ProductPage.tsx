@@ -40,7 +40,7 @@ function Photo({
           : "h-full w-full object-contain";
     return (
       <span
-        className={`relative isolate block aspect-[3/4] w-full overflow-hidden bg-[#f2efed] ${className}`}
+        className={`relative isolate block aspect-[3/4] w-full overflow-hidden bg-tile ${className}`}
       >
         <Image
           src={c.src}
@@ -61,7 +61,7 @@ function Photo({
         : "w-full -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2";
   return (
     <span
-      className={`relative isolate block aspect-[3/4] w-full overflow-hidden bg-[#f2efed] ${className}`}
+      className={`relative isolate block aspect-[3/4] w-full overflow-hidden bg-tile ${className}`}
     >
       <Image
         src={c.src}
@@ -76,7 +76,7 @@ function Photo({
 }
 
 const dialogClass =
-  "w-[min(90vw,460px)] border border-[#ddd] bg-white p-[25px] text-[#171717] backdrop:bg-black/30";
+  "w-[min(90vw,460px)] border border-[#d9d5cf] bg-paper p-[25px] text-ink backdrop:bg-black/30";
 const solidClass =
   "w-full cursor-pointer bg-[#171717] px-4 py-3 whitespace-nowrap text-white hover:bg-[#333]";
 
@@ -292,7 +292,7 @@ export default function ProductPage({
             הוספה לסל
           </button>
           {sizeError && (
-            <p role="alert" dir="rtl" className="-mt-5 mb-[17px] text-right text-sm text-[#ad2020]">
+            <p role="alert" dir="rtl" className="-mt-5 mb-[17px] text-right text-sm text-[#b3261e]">
               {sizeError}
             </p>
           )}
@@ -348,7 +348,7 @@ export default function ProductPage({
       <dialog
         ref={zoomRef}
         dir="rtl"
-        className="m-auto w-[min(90vw,650px)] border border-[#ddd] bg-white p-3 backdrop:bg-black/30"
+        className="m-auto w-[min(90vw,650px)] border border-[#d9d5cf] bg-paper p-3 backdrop:bg-black/30"
       >
         {dialogHead(<span />)}
         <Photo

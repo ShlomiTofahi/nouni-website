@@ -202,7 +202,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-4 w-full cursor-pointer bg-[#171717] px-6 py-4 text-base text-white hover:bg-black"
+        className="mt-4 w-full cursor-pointer bg-[#171717] px-6 py-4 text-base text-white hover:bg-[#333]"
       >
         שליחת הודעה
       </button>
