@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DialogClose from "./DialogClose";
 import { useEffect, useRef, useState } from "react";
 
 type AccessibilitySettings = {
@@ -142,17 +143,13 @@ export default function AccessibilityWidget() {
               </p>
               <h2 className="mt-1 text-xl font-semibold">נגישות</h2>
             </div>
-            <button
-              type="button"
+            <DialogClose
+              label="סגירת כלי הנגישות"
               onClick={() => {
                 setOpen(false);
                 buttonRef.current?.focus({ preventScroll: true });
               }}
-              aria-label="סגירת כלי הנגישות"
-              className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-xl leading-none hover:bg-[#efedeb]"
-            >
-              ×
-            </button>
+            />
           </div>
 
           <div className="mb-3 grid grid-cols-2 gap-2">

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import DialogClose from "./DialogClose";
 
 const customerServiceLinks = ["משלוחים ואספקה", "החלפות והחזרות"];
 const infoLinks = [
@@ -153,9 +154,14 @@ export default function Footer() {
         ref={dialogRef}
         dir="rtl"
         lang="he"
-        className="max-w-[min(90vw,460px)] border border-[#aaa] bg-[#f8f6f3] p-6 text-[#171717] backdrop:bg-black/30"
+        className="m-auto max-w-[min(90vw,460px)] border border-[#aaa] bg-[#f8f6f3] p-6 text-[#171717] backdrop:bg-black/30"
       >
-        <h3 className="mb-3 text-base font-semibold">{dialogTitle}</h3>
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <h3 className="text-base font-semibold">{dialogTitle}</h3>
+          <form method="dialog">
+            <DialogClose type="submit" />
+          </form>
+        </div>
         <p className="mb-5 leading-[1.6]">
           החלק הזה מיועד להמחשה. התוכן והקישורים יתווספו לפני השקת האתר.
         </p>

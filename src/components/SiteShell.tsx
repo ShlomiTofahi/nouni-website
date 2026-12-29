@@ -17,6 +17,7 @@ import {
   useRef,
   useState,
 } from "react";
+import DialogClose from "./DialogClose";
 import Footer from "./Footer";
 import Header from "./Header";
 import { products } from "@/data/products";
@@ -133,13 +134,7 @@ export default function SiteShell({
         <div className="mb-[22px] flex items-center justify-between gap-4">
           <h2 className="text-[22px] font-medium">סל הקניות</h2>
           <form method="dialog">
-            <button
-              type="submit"
-              aria-label="סגירה"
-              className="inline-flex min-h-11 min-w-[38px] cursor-pointer items-center justify-center p-1 text-xl tablet:min-w-11 tablet:p-1.5"
-            >
-              ×
-            </button>
+            <DialogClose type="submit" />
           </form>
         </div>
         {cart.length === 0 ? (

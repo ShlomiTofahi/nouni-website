@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import DialogClose from "./DialogClose";
 import { useSite } from "./SiteShell";
 import {
   raglanProduct,
@@ -74,8 +75,6 @@ function Photo({
   );
 }
 
-const iconButtonClass =
-  "inline-flex min-h-11 min-w-[38px] cursor-pointer items-center justify-center p-1 tablet:min-w-11 tablet:p-1.5";
 const dialogClass =
   "w-[min(90vw,460px)] border border-[#ddd] bg-white p-[25px] text-[#171717] backdrop:bg-black/30";
 const solidClass =
@@ -155,17 +154,14 @@ export default function ProductPage({
     openCart();
   };
 
-  const dialogHead = (title: React.ReactNode) => (
+  const dialogHead = (
+    title: React.ReactNode,
+    edge: "left" | "right" = "left",
+  ) => (
     <div className="mb-[22px] flex items-center justify-between gap-4">
       {title}
       <form method="dialog">
-        <button
-          type="submit"
-          aria-label="סגירה"
-          className={`${iconButtonClass} text-xl`}
-        >
-          ×
-        </button>
+        <DialogClose type="submit" edge={edge} />
       </form>
     </div>
   );
@@ -355,7 +351,7 @@ export default function ProductPage({
         ref={zoomRef}
         className="m-auto w-[min(90vw,650px)] border border-[#ddd] bg-white p-3 backdrop:bg-black/30"
       >
-        {dialogHead(<span />)}
+        {dialogHead(<span />, "right")}
         <Photo
           product={product}
           color={color}
