@@ -32,7 +32,7 @@ function Photo({
   shot?: number;
   className?: string;
 }) {
-  const c = product.colors[color];
+  const c = product.colors[color] ?? product.colors[0];
   const crop = shot === undefined ? "full" : product.shots[shot].crop;
   if (product.cropStyle === "flat") {
     const imgClass =
@@ -259,7 +259,7 @@ export default function ProductPage({
                 type="button"
                 aria-label={s.label}
                 aria-pressed={shot === i}
-                onClick={() => selectColor(i)}
+                onClick={() => selectPhoto(i)}
                 className={`block w-[19%] max-w-[72px] min-w-0 p-0 tablet:max-w-[90px] wide:w-full wide:max-w-none ${
                   shot === i
                     ? "border-2 border-[#171717]"
@@ -294,7 +294,7 @@ export default function ProductPage({
                   type="button"
                   aria-label={c.he}
                   aria-pressed={color === i}
-                  onClick={() => selectPhoto(i)}
+                  onClick={() => selectColor(i)}
                   className={`block w-[60px] p-0 tablet:w-[68px] wide:w-[88px] ${
                     color === i
                       ? "border-2 border-[#171717]"
@@ -306,7 +306,7 @@ export default function ProductPage({
               ))}
             </div>
             <p lang="en" className="mt-2 text-[13px] text-[#666]">
-              {product.colors[color].name}
+              {(product.colors[color] ?? product.colors[0]).name}
             </p>
           </div>
 
