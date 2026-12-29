@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 
-const customerServiceLinks = ["משלוחים ואספקה", "החלפות והחזרות", "יצירת קשר"];
+const customerServiceLinks = ["משלוחים ואספקה", "החלפות והחזרות"];
 const infoLinks = [
   { href: "/terms", label: "תקנון האתר" },
   { href: "/privacy", label: "מדיניות פרטיות" },
@@ -90,6 +90,9 @@ export default function Footer() {
                   {link}
                 </button>
               ))}
+              <Link href="/contact" className="text-right hover:underline">
+                יצירת קשר
+              </Link>
             </div>
           </div>
 
