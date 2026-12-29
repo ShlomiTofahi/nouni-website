@@ -4,6 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Footer from "./Footer";
+import {
+  raglanDustyBlueNavy,
+  raglanOffWhiteCherryRed,
+} from "@/data/raglanImages";
 
 /*
  * Ported faithfully from Shlomi's design file
@@ -19,12 +23,12 @@ const colors = [
   {
     name: "Off White / Cherry Red",
     he: "לבן / אדום",
-    src: "/images/raglan-romper-off-white-cherry-red.webp",
+    src: raglanOffWhiteCherryRed,
   },
   {
     name: "Dusty Blue / Navy",
     he: "תכלת / נייבי",
-    src: "/images/raglan-romper-dusty-blue-navy.webp",
+    src: raglanDustyBlueNavy,
   },
 ];
 

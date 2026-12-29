@@ -16,9 +16,7 @@ export const metadata: Metadata = {
     url: "/products/the-raglan-romper",
     images: [
       {
-        url: "/images/raglan-romper-off-white-cherry-red.webp",
-        width: 707,
-        height: 1536,
+        url: "/images/raglan-white-red-grey.jpg",
         alt: "NOUNI Raglan Romper in off white and cherry red",
       },
     ],
