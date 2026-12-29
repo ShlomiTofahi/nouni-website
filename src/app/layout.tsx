@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
+import FocusModality from "@/components/FocusModality";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -73,6 +74,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <div id="site-content">{children}</div>
+        <FocusModality />
         <AccessibilityWidget />
       </body>
     </html>
