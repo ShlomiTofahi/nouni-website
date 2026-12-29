@@ -1,10 +1,21 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Product } from "@/data/products";
 
 type CollectionProps = {
   products: Product[];
   query: string;
 };
+
+/* Only the Raglan Romper has a product page so far; the other
+   products stay unlinked until their own pages are designed. */
+function productHref(product: Product) {
+  if (product.id === "raglan-white-red")
+    return "/products/the-raglan-romper";
+  if (product.id === "raglan-blue-navy")
+    return "/products/the-raglan-romper?color=blue";
+  return null;
+}
 
 export default function Collection({ products, query }: CollectionProps) {
   return (
@@ -27,24 +38,38 @@ export default function Collection({ products, query }: CollectionProps) {
 
       {products.length > 0 ? (
         <div className="grid grid-cols-2 gap-x-[10px] gap-y-[22px] tablet:gap-x-[18px] tablet:gap-y-7 wide:grid-cols-4 wide:gap-[clamp(12px,1.4vw,24px)]">
-          {products.map((product) => (
-            <article key={product.id} aria-labelledby={`${product.id}-name`} className="min-w-0">
-              <Image
-                src={product.image}
-                alt={product.alt}
-                width={product.imageWidth}
-                height={product.imageHeight}
-                sizes="(max-width: 1100px) 50vw, 25vw"
-                className="block aspect-[3/4] w-full bg-tile object-contain"
-              />
-              <h3 id={`${product.id}-name`} className="mt-[14px] mb-[5px] text-sm font-medium tablet:text-base">
-                {product.name}
-              </h3>
-              <p className="m-0 text-xs text-muted tablet:text-sm">
-                {product.color}
-              </p>
-            </article>
-          ))}
+          {products.map((product) => {
+            const href = productHref(product);
+            const card = (
+              <>
+                <Image
+                  src={product.image}
+                  alt={product.alt}
+                  width={product.imageWidth}
+                  height={product.imageHeight}
+                  sizes="(max-width: 1100px) 50vw, 25vw"
+                  className="block aspect-[3/4] w-full bg-tile object-contain"
+                />
+                <h3 id={`${product.id}-name`} className="mt-[14px] mb-[5px] text-sm font-medium tablet:text-base">
+                  {product.name}
+                </h3>
+                <p className="m-0 text-xs text-muted tablet:text-sm">
+                  {product.color}
+                </p>
+              </>
+            );
+            return (
+              <article key={product.id} aria-labelledby={`${product.id}-name`} className="min-w-0">
+                {href ? (
+                  <Link href={href} className="block text-inherit no-underline hover:underline">
+                    {card}
+                  </Link>
+                ) : (
+                  card
+                )}
+              </article>
+            );
+          })}
         </div>
       ) : (
         <p className="m-0 text-center text-sm text-muted">
