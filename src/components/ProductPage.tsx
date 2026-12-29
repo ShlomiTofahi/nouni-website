@@ -154,14 +154,12 @@ export default function ProductPage({
     openCart();
   };
 
-  const dialogHead = (
-    title: React.ReactNode,
-    edge: "left" | "right" = "left",
-  ) => (
+  /* × always on the left, like every dialog on the site. */
+  const dialogHead = (title: React.ReactNode) => (
     <div className="mb-[22px] flex items-center justify-between gap-4">
       {title}
       <form method="dialog">
-        <DialogClose type="submit" edge={edge} />
+        <DialogClose type="submit" />
       </form>
     </div>
   );
@@ -349,9 +347,10 @@ export default function ProductPage({
 
       <dialog
         ref={zoomRef}
+        dir="rtl"
         className="m-auto w-[min(90vw,650px)] border border-[#ddd] bg-white p-3 backdrop:bg-black/30"
       >
-        {dialogHead(<span />, "right")}
+        {dialogHead(<span />)}
         <Photo
           product={product}
           color={color}
