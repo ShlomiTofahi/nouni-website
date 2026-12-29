@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import Footer from "./Footer";
 import {
-  raglanDustyBlueNavy,
-  raglanOffWhiteCherryRed,
-} from "@/data/raglanImages";
+  raglanProduct,
+  type ProductPageConfig,
+} from "@/data/productPages";
 
 /*
  * Ported faithfully from Shlomi's design file
@@ -17,52 +17,49 @@ import {
  * size-guide table and policies remain placeholders.
  */
 
-const PRICE = 129;
-
-const colors = [
-  {
-    name: "Off White / Cherry Red",
-    he: "לבן / אדום",
-    src: raglanOffWhiteCherryRed,
-  },
-  {
-    name: "Dusty Blue / Navy",
-    he: "תכלת / נייבי",
-    src: raglanDustyBlueNavy,
-  },
-];
-
 const sizes = ["0–3", "3–6", "6–12", "12–18", "18–24"];
-
-const shotLabels = [
-  "אוברול לבן ואדום",
-  "אוברול תכלת ונייבי",
-  "תקריב הצווארון",
-  "תקריב התיקתקים",
-];
 
 type CartItem = { color: number; size: string; qty: number };
 
-function shotClass(shot: number) {
-  if (shot === 2) return "neck";
-  if (shot === 3) return "snaps";
-  return "";
-}
-
 function Photo({
+  product,
   color,
   shot,
   className = "",
 }: {
+  product: ProductPageConfig;
   color: number;
   shot?: number;
   className?: string;
 }) {
-  const kind = shot === undefined ? "" : shotClass(shot);
+  const c = product.colors[color];
+  const crop = shot === undefined ? "full" : product.shots[shot].crop;
+  if (product.cropStyle === "flat") {
+    const imgClass =
+      crop === "neck"
+        ? "h-full w-full origin-[50%_12%] scale-[2.3] object-cover"
+        : crop === "snaps"
+          ? "h-full w-full origin-[50%_82%] scale-[2.3] object-cover"
+          : "h-full w-full object-contain";
+    return (
+      <span
+        className={`relative isolate block aspect-[3/4] w-full overflow-hidden bg-[#f2efed] ${className}`}
+      >
+        <Image
+          src={c.src}
+          alt={c.he}
+          width={c.width}
+          height={c.height}
+          sizes="(max-width: 760px) 100vw, 50vw"
+          className={`pointer-events-none block ${imgClass}`}
+        />
+      </span>
+    );
+  }
   const imgClass =
-    kind === "neck"
+    crop === "neck"
       ? "w-[245%] max-w-none -translate-x-1/2 -translate-y-[27%] left-1/2 top-0"
-      : kind === "snaps"
+      : crop === "snaps"
         ? "w-[240%] max-w-none -translate-x-1/2 -translate-y-[54%] left-1/2 top-0"
         : "w-full -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2";
   return (
@@ -70,10 +67,10 @@ function Photo({
       className={`relative isolate block aspect-[3/4] w-full overflow-hidden bg-[#f2efed] ${className}`}
     >
       <Image
-        src={colors[color].src}
-        alt={colors[color].he}
-        width={707}
-        height={1536}
+        src={c.src}
+        alt={c.he}
+        width={c.width}
+        height={c.height}
         sizes="(max-width: 760px) 100vw, 50vw"
         className={`pointer-events-none absolute block h-auto ${imgClass}`}
       />
@@ -93,12 +90,18 @@ const solidClass =
   "w-full cursor-pointer bg-[#171717] px-4 py-3 whitespace-nowrap text-white hover:bg-[#333]";
 
 export default function ProductPage({
+  product = raglanProduct,
   initialColor = 0,
 }: {
+  product?: ProductPageConfig;
   initialColor?: number;
 }) {
-  const [color, setColor] = useState(initialColor === 1 ? 1 : 0);
-  const [shot, setShot] = useState(initialColor === 1 ? 1 : 0);
+  const startColor =
+    initialColor >= 0 && initialColor < product.colors.length
+      ? initialColor
+      : 0;
+  const [color, setColor] = useState(startColor);
+  const [shot, setShot] = useState(startColor);
   const [chosenSize, setChosenSize] = useState("");
   const [sizeError, setSizeError] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -114,13 +117,19 @@ export default function ProductPage({
   const sizesRef = useRef<HTMLDivElement>(null);
 
   const cartQty = cart.reduce((n, item) => n + item.qty, 0);
-  const searchHit = "the raglan romper אוברול רגלן אדום תכלת".includes(
+  const searchHit = product.searchTerms.includes(
     query.trim().toLowerCase(),
   );
 
   const selectPhoto = (nextShot: number) => {
     setShot(nextShot);
-    if (nextShot < 2) setColor(nextShot);
+    const shotColor = product.shots[nextShot].color;
+    if (shotColor !== undefined) setColor(shotColor);
+  };
+
+  const selectColor = (nextColor: number) => {
+    setColor(nextColor);
+    setShot(nextColor);
   };
 
   const showInfo = (title: string, text: string) => {
@@ -237,26 +246,27 @@ export default function ProductPage({
             className="block w-full cursor-zoom-in p-0 wide:order-2"
           >
             <Photo
+              product={product}
               color={color}
               shot={shot}
               className="aspect-[4/5] tablet:aspect-[3/4]"
             />
           </button>
           <div className="flex justify-center gap-2 px-4 tablet:justify-start tablet:px-0 wide:order-1 wide:flex-col wide:gap-3 wide:pt-3">
-            {[0, 1, 2, 3].map((i) => (
+            {product.shots.map((s, i) => (
               <button
                 key={i}
                 type="button"
-                aria-label={shotLabels[i]}
+                aria-label={s.label}
                 aria-pressed={shot === i}
-                onClick={() => selectPhoto(i)}
+                onClick={() => selectColor(i)}
                 className={`block w-[19%] max-w-[72px] min-w-0 p-0 tablet:max-w-[90px] wide:w-full wide:max-w-none ${
                   shot === i
                     ? "border-2 border-[#171717]"
                     : "border border-transparent"
                 }`}
               >
-                <Photo color={i < 2 ? i : color} shot={i} />
+                <Photo product={product} color={product.shots[i].color ?? color} shot={i} />
               </button>
             ))}
           </div>
@@ -267,10 +277,10 @@ export default function ProductPage({
             lang="en"
             className="mb-2.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.025em] tablet:mb-[14px] tablet:text-[clamp(25px,3vw,45px)]"
           >
-            THE RAGLAN ROMPER
+            {product.name}
           </h1>
           <p dir="ltr" className="mb-5 text-left text-[25px] tablet:mb-[25px] tablet:text-[clamp(24px,2.4vw,34px)]">
-            ₪{PRICE}
+            ₪{product.price}
           </p>
 
           <div className="border-t border-[#d6d6d6] py-[18px] tablet:py-[21px] tablet:pb-[23px]">
@@ -278,7 +288,7 @@ export default function ProductPage({
               צבע
             </p>
             <div className="flex items-center gap-[15px]">
-              {colors.map((c, i) => (
+              {product.colors.map((c, i) => (
                 <button
                   key={c.name}
                   type="button"
@@ -291,12 +301,12 @@ export default function ProductPage({
                       : "border border-transparent"
                   }`}
                 >
-                  <Photo color={i} className="aspect-[4/5]" />
+                  <Photo product={product} color={i} className="aspect-[4/5]" />
                 </button>
               ))}
             </div>
             <p lang="en" className="mt-2 text-[13px] text-[#666]">
-              {colors[color].name}
+              {product.colors[color].name}
             </p>
           </div>
 
@@ -356,10 +366,7 @@ export default function ProductPage({
 
           <div dir="rtl" className="border-t border-[#bbb] text-right">
             {[
-              [
-                "פרטי המוצר והרכב הבד",
-                "אוברול ריב ללא רגליות, בגזרה מעט משוחררת עם שרוולי רגלן בגוון מנוגד, צווארון עגול וסגירת תיקתקים בין הרגליים. הרכב מתוכנן: 93% כותנה, 7% לייקרה.",
-              ],
+              ["פרטי המוצר והרכב הבד", product.details],
               [
                 "הוראות כביסה",
                 "הוראות הכביסה הסופיות יופיעו בהתאם לתווית המוצר.",
@@ -388,7 +395,7 @@ export default function ProductPage({
             ))}
           </div>
           <p dir="rtl" className="mt-4 text-right text-xs leading-normal text-[#777]">
-            הדמיה עיצובית — מחיר, מלאי ופרטי המוצר להמחשה בלבד.
+            {product.note}
           </p>
         </section>
       </main>
@@ -473,7 +480,7 @@ export default function ProductPage({
             }}
             className="mt-[15px] w-full cursor-pointer border-b border-[#ddd] py-[15px] text-left"
           >
-            THE RAGLAN ROMPER — ₪{PRICE}
+            {product.name} — ₪{product.price}
           </button>
         ) : (
           <p>לא נמצאו פריטים.</p>
@@ -493,15 +500,15 @@ export default function ProductPage({
                 key={`${item.color}-${item.size}`}
                 className="grid grid-cols-[85px_1fr] gap-[15px] border-b border-[#ddd] py-4"
               >
-                <Photo color={item.color} />
+                <Photo product={product} color={item.color} />
                 <div>
                   <p dir="ltr" className="mb-[7px] text-right text-sm">
-                    THE RAGLAN ROMPER
+                    {product.name}
                   </p>
                   <p className="mb-[7px] text-sm">
-                    {colors[item.color].he} | {item.size} חודשים
+                    {product.colors[item.color].he} | {item.size} חודשים
                   </p>
-                  <p className="mb-[7px] text-sm">₪{item.qty * PRICE}</p>
+                  <p className="mb-[7px] text-sm">₪{item.qty * product.price}</p>
                   <div className="flex items-center gap-2.5">
                     <button
                       type="button"
@@ -537,7 +544,7 @@ export default function ProductPage({
             ))}
             <div className="my-[22px] flex justify-between text-[18px]">
               <span>סכום ביניים</span>
-              <span>₪{cartQty * PRICE}</span>
+              <span>₪{cartQty * product.price}</span>
             </div>
             <button
               type="button"
@@ -561,6 +568,7 @@ export default function ProductPage({
       >
         {dialogHead(<span />)}
         <Photo
+          product={product}
           color={color}
           shot={shot}
           className="mx-auto max-h-[78dvh] max-w-full"

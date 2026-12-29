@@ -7,13 +7,18 @@ type CollectionProps = {
   query: string;
 };
 
-/* Only the Raglan Romper has a product page so far; the other
-   products stay unlinked until their own pages are designed. */
+/* Raglan has Shlomi's designed product page (both colors on one page,
+   blue via ?color=blue); Stripe and Layered have mock pages reusing
+   that design as a template. */
 function productHref(product: Product) {
   if (product.id === "raglan-white-red")
     return "/products/the-raglan-romper";
   if (product.id === "raglan-blue-navy")
     return "/products/the-raglan-romper?color=blue";
+  if (product.id === "stripe-black-white")
+    return "/products/the-stripe-romper";
+  if (product.id === "layered-grey-melange")
+    return "/products/the-layered-romper";
   return null;
 }
 
