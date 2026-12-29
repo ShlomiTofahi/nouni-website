@@ -149,7 +149,7 @@ export default function AccessibilityWidget() {
                 buttonRef.current?.focus({ preventScroll: true });
               }}
               aria-label="סגירת כלי הנגישות"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center border border-[#d9d5cf] bg-transparent text-xl leading-none hover:bg-[#efedeb]"
+              className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-xl leading-none hover:bg-[#efedeb]"
             >
               ×
             </button>
