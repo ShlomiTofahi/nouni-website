@@ -141,7 +141,9 @@ export default function SiteShell({
           <p className="min-h-0 flex-1">סל הקניות שלך ריק.</p>
         ) : (
           <>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            {/* RTL (inherited from the dialog) puts the scrollbar
+                on the left (Shlomi, 2027-01-01). */}
+            <div className="nouni-cart-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">
               {cart.map((item) => (
               <div
                 key={item.key}

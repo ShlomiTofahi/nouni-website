@@ -26,11 +26,25 @@ export default function DialogScrollLock() {
     const onTouchMove = (event: TouchEvent) => {
       const target = event.target as Element | null;
       const dialog = target?.closest?.("dialog[open]");
-      /* Allow scrolling inside a dialog that can actually scroll;
+      /* Allow scrolling inside a dialog that can actually scroll —
+         either the dialog itself, or a scrollable region inside it
+         (the cart drawer: fixed title/footer, items scroll in the
+         middle, so the dialog itself never scrolls).
          overscroll-behavior: contain stops chaining to the page.
          Everywhere else (backdrop, background, a dialog whose
          content fits) the gesture must not move the site. */
-      if (dialog && dialog.scrollHeight > dialog.clientHeight) return;
+      if (dialog) {
+        let node: Element | null = target;
+        while (node && node !== dialog.parentElement) {
+          if (
+            node.scrollHeight > node.clientHeight &&
+            (node === dialog ||
+              /(auto|scroll)/.test(getComputedStyle(node).overflowY))
+          )
+            return;
+          node = node.parentElement;
+        }
+      }
       event.preventDefault();
     };
 
