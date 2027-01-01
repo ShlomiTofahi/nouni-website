@@ -76,7 +76,7 @@ function Photo({
 }
 
 const dialogClass =
-  "w-[min(90vw,460px)] border border-[#d9d5cf] bg-paper p-[25px] text-ink backdrop:bg-black/30";
+  "nouni-dialog w-[min(90vw,460px)] border border-[#d9d5cf] bg-paper text-ink backdrop:bg-black/30";
 const solidClass =
   "w-full cursor-pointer bg-[#171717] px-4 py-3 whitespace-nowrap text-white hover:bg-[#333]";
 
@@ -156,7 +156,7 @@ export default function ProductPage({
 
   /* × always on the left, like every dialog on the site. */
   const dialogHead = (title: React.ReactNode) => (
-    <div className="mb-[22px] flex items-center justify-between gap-4">
+    <div className="nouni-dialog-head">
       {title}
       <form method="dialog">
         <DialogClose type="submit" />
@@ -348,14 +348,14 @@ export default function ProductPage({
       <dialog
         ref={zoomRef}
         dir="rtl"
-        className="m-auto w-[min(90vw,650px)] border border-[#d9d5cf] bg-paper p-3 backdrop:bg-black/30"
+        className="nouni-dialog m-auto w-[min(90vw,650px)] border border-[#d9d5cf] bg-paper backdrop:bg-black/30"
       >
         {dialogHead(<span />)}
         <Photo
           product={product}
           color={color}
           crop={currentShot?.crop}
-          className="mx-auto max-h-[78dvh] max-w-full"
+          className="mx-auto max-h-[calc(100dvh-150px)] max-w-full"
         />
       </dialog>
     </div>

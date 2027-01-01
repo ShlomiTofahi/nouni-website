@@ -154,9 +154,9 @@ export default function Footer() {
         ref={dialogRef}
         dir="rtl"
         lang="he"
-        className="m-auto max-w-[min(90vw,460px)] border border-[#d9d5cf] bg-paper p-6 text-ink backdrop:bg-black/30"
+        className="nouni-dialog m-auto w-[min(90vw,460px)] border border-[#d9d5cf] bg-paper text-ink backdrop:bg-black/30"
       >
-        <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="nouni-dialog-head">
           <h3 className="text-base font-semibold">{dialogTitle}</h3>
           <form method="dialog">
             <DialogClose type="submit" />

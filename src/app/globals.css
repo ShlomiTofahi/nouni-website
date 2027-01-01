@@ -50,6 +50,50 @@ html.kbd-focus select:focus-visible {
   outline: none;
 }
 
+/*
+ * One dialog pattern for the whole site (design unity; Shlomi,
+ * 2027-01-01): every dialog/popup/drawer/panel uses the same
+ * padding on all sides, so the top padding above the title/× row
+ * equals the bottom padding below the content, and the × glyph
+ * sits on the same top line as the title. Dialogs scroll
+ * internally and never chain scrolling to the page behind them.
+ */
+:root {
+  --dialog-padding: 24px;
+}
+
+.nouni-dialog {
+  padding: var(--dialog-padding);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nouni-dialog--drawer {
+  max-height: 100dvh;
+}
+
+.nouni-dialog--panel {
+  max-height: calc(100dvh - 96px);
+}
+
+.nouni-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  /* Font line boxes inset the title glyph ~3px below the padding
+     edge; pull the row up so the visible title top sits exactly
+     one padding from the dialog top edge, matching the bottom. */
+  margin-top: -3px;
+  margin-bottom: 22px;
+}
+
+.nouni-dialog-close {
+  /* Aligns the × glyph top with the title glyph top. */
+  padding-top: 5px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -129,9 +129,9 @@ export default function SiteShell({
         dir="rtl"
         lang="he"
         aria-label="סל הקניות"
-        className="mr-0 ml-auto h-dvh max-h-dvh w-[min(420px,100vw)] max-w-[100vw] border-0 bg-paper p-5 text-ink backdrop:bg-black/30 tablet:p-[26px]"
+        className="nouni-dialog nouni-dialog--drawer mr-0 ml-auto h-dvh w-[min(420px,100vw)] max-w-[100vw] border-0 bg-paper text-ink backdrop:bg-black/30"
       >
-        <div className="mb-[22px] flex items-center justify-between gap-4">
+        <div className="nouni-dialog-head">
           <h2 className="text-[22px] font-medium">סל הקניות</h2>
           <form method="dialog">
             <DialogClose type="submit" />

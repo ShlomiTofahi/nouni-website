@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
+import DialogScrollLock from "@/components/DialogScrollLock";
 import FocusModality from "@/components/FocusModality";
 import SiteShell from "@/components/SiteShell";
 import "./globals.css";
@@ -79,6 +80,7 @@ export default function RootLayout({
           <SiteShell>{children}</SiteShell>
         </div>
         <FocusModality />
+        <DialogScrollLock />
         <AccessibilityWidget />
       </body>
     </html>

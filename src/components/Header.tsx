@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import DialogClose from "./DialogClose";
 
 const navLinks = [
   { label: "NEW IN", href: "/#collection" },
@@ -15,6 +16,13 @@ const iconButtonClass =
 
 const iconClass =
   "h-[25px] w-[25px] fill-none stroke-current [stroke-width:1.5]";
+
+/* Menu and search are modal dialogs like every other popup on
+   the site (Shlomi, 2027-01-01): same padding top and bottom,
+   × on the left on the top line, and the site behind them
+   cannot scroll or be touched while they are open. */
+const sheetClass =
+  "nouni-dialog fixed inset-x-0 top-0 m-0 w-full max-w-none border-0 border-b border-[#d9d5cf] bg-white text-ink backdrop:bg-black/30";
 
 type HeaderProps = {
   query: string;
@@ -35,6 +43,20 @@ export default function Header({
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const searchRef = useRef<HTMLDialogElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const openMenu = () => {
+    searchRef.current?.close();
+    if (!menuRef.current?.open) menuRef.current?.showModal();
+  };
+
+  const openSearch = () => {
+    menuRef.current?.close();
+    if (!searchRef.current?.open) searchRef.current?.showModal();
+    searchInputRef.current?.focus({ preventScroll: true });
+  };
 
   return (
     <>
@@ -44,7 +66,7 @@ export default function Header({
           aria-label="Menu"
           aria-expanded={menuOpen}
           aria-controls="primary-nav"
-          onClick={() => { setMenuOpen((open) => !open); setSearchOpen(false); }}
+          onClick={openMenu}
           className={`${iconButtonClass} justify-self-start wide:hidden`}
         >
           <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
@@ -53,18 +75,13 @@ export default function Header({
         </button>
 
         <nav
-          id="primary-nav"
-          className={
-            menuOpen
-              ? "absolute top-full right-0 left-0 z-[5] flex flex-col gap-5 bg-white p-6 text-xs whitespace-nowrap wide:static wide:flex-row wide:gap-[clamp(12px,1.5vw,25px)] wide:bg-transparent wide:p-0"
-              : "hidden text-xs whitespace-nowrap wide:flex wide:gap-[clamp(12px,1.5vw,25px)]"
-          }
+          aria-label="Primary"
+          className="hidden text-xs whitespace-nowrap wide:flex wide:gap-[clamp(12px,1.5vw,25px)]"
         >
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              onClick={() => setMenuOpen(false)}
               className="text-inherit no-underline hover:underline"
             >
               {link.label}
@@ -85,7 +102,7 @@ export default function Header({
             aria-label="Search"
             aria-expanded={searchOpen}
             aria-controls="search"
-            onClick={() => { setSearchOpen((open) => !open); setMenuOpen(false); }}
+            onClick={openSearch}
             className={iconButtonClass}
           >
             <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
@@ -109,37 +126,76 @@ export default function Header({
         </div>
       </header>
 
-      {searchOpen && (
-        <div id="search" className="bg-white px-[4%] py-4">
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Search the collection"
-            aria-label="Search products"
-            autoFocus
-            className="w-full border border-[#aaaaaa] p-3"
-          />
-          {query.trim() &&
-            (searchHits.length > 0 ? (
-              <ul className="m-0 list-none p-0">
-                {searchHits.map((hit) => (
-                  <li key={hit.id}>
-                    <Link
-                      href={hit.href}
-                      onClick={() => setSearchOpen(false)}
-                      className="block border-b border-[#ddd] py-3 text-inherit no-underline hover:underline"
-                    >
-                      {hit.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="m-0 py-3 text-sm">No products found.</p>
-            ))}
+      <dialog
+        ref={menuRef}
+        id="primary-nav"
+        aria-label="Menu"
+        onClose={() => setMenuOpen(false)}
+        onToggle={(event) => setMenuOpen(event.currentTarget.open)}
+        className={sheetClass}
+      >
+        <div className="nouni-dialog-head">
+          <form method="dialog">
+            <DialogClose type="submit" label="Close menu" />
+          </form>
+          <span />
         </div>
-      )}
+        <nav aria-label="Primary" className="flex flex-col gap-5 text-xs whitespace-nowrap">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              onClick={() => menuRef.current?.close()}
+              className="text-inherit no-underline hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </dialog>
+
+      <dialog
+        ref={searchRef}
+        id="search"
+        aria-label="Search"
+        onClose={() => setSearchOpen(false)}
+        onToggle={(event) => setSearchOpen(event.currentTarget.open)}
+        className={sheetClass}
+      >
+        <div className="nouni-dialog-head">
+          <form method="dialog">
+            <DialogClose type="submit" label="Close search" />
+          </form>
+          <span />
+        </div>
+        <input
+          ref={searchInputRef}
+          type="search"
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+          placeholder="Search the collection"
+          aria-label="Search products"
+          className="w-full border border-[#aaaaaa] p-3"
+        />
+        {query.trim() &&
+          (searchHits.length > 0 ? (
+            <ul className="m-0 list-none p-0">
+              {searchHits.map((hit) => (
+                <li key={hit.id}>
+                  <Link
+                    href={hit.href}
+                    onClick={() => searchRef.current?.close()}
+                    className="block border-b border-[#ddd] py-3 text-inherit no-underline hover:underline"
+                  >
+                    {hit.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="m-0 py-3 text-sm">No products found.</p>
+          ))}
+      </dialog>
     </>
   );
 }
