@@ -70,7 +70,16 @@ html.kbd-focus select:focus-visible {
 }
 
 .nouni-dialog--drawer {
+  height: 100dvh;
   max-height: 100dvh;
+  overflow: hidden;
+}
+
+/* Cart drawer (Shlomi, 2027-01-01): full height, title pinned to
+   the top, checkout pinned to the bottom, items scroll between. */
+.nouni-dialog--drawer[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .nouni-dialog--panel {

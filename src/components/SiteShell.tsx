@@ -131,17 +131,18 @@ export default function SiteShell({
         aria-label="סל הקניות"
         className="nouni-dialog nouni-dialog--drawer mr-0 ml-auto h-dvh w-[min(420px,100vw)] max-w-[100vw] border-0 bg-paper text-ink backdrop:bg-black/30"
       >
-        <div className="nouni-dialog-head">
+        <div className="nouni-dialog-head shrink-0">
           <h2 className="text-[22px] font-medium">סל הקניות</h2>
           <form method="dialog">
             <DialogClose type="submit" />
           </form>
         </div>
         {cart.length === 0 ? (
-          <p>סל הקניות שלך ריק.</p>
+          <p className="min-h-0 flex-1">סל הקניות שלך ריק.</p>
         ) : (
           <>
-            {cart.map((item) => (
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              {cart.map((item) => (
               <div
                 key={item.key}
                 className="grid grid-cols-[85px_1fr] gap-[15px] border-b border-[#ddd] py-4"
@@ -198,23 +199,26 @@ export default function SiteShell({
                   </div>
                 </div>
               </div>
-            ))}
-            <div className="my-[22px] flex justify-between text-[18px]">
-              <span>סכום ביניים</span>
-              <span>₪{cart.reduce((n, i) => n + i.qty * i.price, 0)}</span>
+              ))}
             </div>
-            <button
-              type="button"
-              onClick={() => setCheckoutNote(true)}
-              className="w-full cursor-pointer bg-[#171717] px-4 py-3 whitespace-nowrap text-white hover:bg-[#333]"
-            >
-              מעבר לתשלום
-            </button>
-            {checkoutNote && (
-              <p role="status" className="mt-4 leading-[1.6]">
-                זוהי הדמיה בלבד. מערכת סליקה והזמנות תחובר באתר המלא.
-              </p>
-            )}
+            <div className="shrink-0 pt-[22px]">
+              <div className="mb-[22px] flex justify-between text-[18px]">
+                <span>סכום ביניים</span>
+                <span>₪{cart.reduce((n, i) => n + i.qty * i.price, 0)}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCheckoutNote(true)}
+                className="w-full cursor-pointer bg-[#171717] px-4 py-3 whitespace-nowrap text-white hover:bg-[#333]"
+              >
+                מעבר לתשלום
+              </button>
+              {checkoutNote && (
+                <p role="status" className="mt-4 leading-[1.6]">
+                  זוהי הדמיה בלבד. מערכת סליקה והזמנות תחובר באתר המלא.
+                </p>
+              )}
+            </div>
           </>
         )}
       </dialog>
