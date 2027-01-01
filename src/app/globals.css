@@ -82,30 +82,19 @@ html.kbd-focus select:focus-visible {
   flex-direction: column;
 }
 
-/* Cart items scroller (Shlomi, 2027-01-01): visible scrollbar on
-   the left in desktop and mobile (RTL places it on the left),
-   thin and in the site's colors. touch-action
-   lets the browser take vertical drags as scrolling. iOS Safari
-   still auto-hides its overlay scrollbar; this is as visible as
-   the platform allows. */
+/* Cart items scroller (Shlomi, 2027-01-01): original thin
+   default scrollbar (no custom thickness/colors), on the left
+   (RTL places it there) and flush against the cart's left edge
+   with no padding. The negative left margin pulls the scroller
+   out through the dialog padding to the edge; the matching left
+   padding keeps the items inset exactly as before, aligned with
+   the header and footer. touch-action lets the browser take
+   vertical drags as scrolling. */
 .nouni-cart-scroll {
   touch-action: pan-y;
-  /* No scrollbar-width/color here: in Chrome the standard
-     properties disable the ::-webkit-scrollbar styling below
-     and the bar goes back to auto-hiding overlay. */
-}
-
-.nouni-cart-scroll::-webkit-scrollbar {
-  width: 8px;
-}
-
-.nouni-cart-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.nouni-cart-scroll::-webkit-scrollbar-thumb {
-  background: #b9b3aa;
-  border-radius: 4px;
+  scrollbar-width: thin;
+  margin-left: calc(-1 * var(--dialog-padding));
+  padding-left: var(--dialog-padding);
 }
 
 .nouni-dialog--panel {
