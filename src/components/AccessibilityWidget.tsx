@@ -52,7 +52,7 @@ export default function AccessibilityWidget() {
     }
   });
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
 
@@ -84,21 +84,37 @@ export default function AccessibilityWidget() {
     }
   }, [settings]);
 
-  /* Modal dialog like every other popup on the site (Shlomi,
-     2027-01-01): same padding top and bottom, × on the left on
-     the title's top line, background inert and scroll-locked
-     while open. Native <dialog> gives Esc, focus trap and
-     focus return to the toggle button. */
-  const openPanel = () => {
-    if (!panelRef.current?.open) panelRef.current?.showModal();
+  useEffect(() => {
+    if (!open) return;
+
     panelRef.current
       ?.querySelector<HTMLButtonElement>("button")
       ?.focus({ preventScroll: true });
-  };
 
-  const closePanel = () => {
-    panelRef.current?.close();
-  };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus({ preventScroll: true });
+      }
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (
+        !panelRef.current?.contains(target) &&
+        !buttonRef.current?.contains(target)
+      ) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
 
   const toggleSetting = (key: (typeof toggles)[number]["key"]) => {
     setSettings((current) => ({ ...current, [key]: !current[key] }));
@@ -113,24 +129,32 @@ export default function AccessibilityWidget() {
 
   return (
     <div dir="rtl" lang="he" className="fixed bottom-4 left-4 z-[9999] tablet:bottom-6 tablet:left-6">
-      <dialog
+      {open ? (
+        <div
           ref={panelRef}
+          role="dialog"
           aria-label="כלי נגישות"
-          onClose={() => setOpen(false)}
-          onToggle={(event) => setOpen(event.currentTarget.open)}
-          className="nouni-dialog nouni-dialog--panel fixed bottom-20 left-4 m-0 w-[min(320px,calc(100vw-2rem))] border border-[#d9d5cf] bg-[#f8f6f3] text-[#171717] shadow-[0_18px_50px_rgba(23,23,23,0.18)] backdrop:bg-black/30 tablet:bottom-[88px] tablet:left-6"
+          className="mb-3 w-[min(320px,calc(100vw-2rem))] border border-[#d9d5cf] bg-[#f8f6f3] p-5 text-[#171717] shadow-[0_18px_50px_rgba(23,23,23,0.18)]"
         >
-          <div className="nouni-dialog-head">
+          <div className="mb-5 flex items-start justify-between gap-4">
             <div>
               <p dir="ltr" className="text-left text-[11px] tracking-[0.24em] text-[#666]">
                 NOUNI
               </p>
               <h2 className="mt-1 text-xl font-semibold">נגישות</h2>
             </div>
-            <DialogClose
-              label="סגירת כלי הנגישות"
-              onClick={closePanel}
-            />
+            {/* 7px offset: DialogClose glyph moved up 7px in
+                f466a66 for the modal dialogs; this restores the
+                × to its pre-f466a66 position in this panel only. */}
+            <div className="mt-[7px]">
+              <DialogClose
+                label="סגירת כלי הנגישות"
+                onClick={() => {
+                  setOpen(false);
+                  buttonRef.current?.focus({ preventScroll: true });
+                }}
+              />
+            </div>
           </div>
 
           <div className="mb-3 grid grid-cols-2 gap-2">
@@ -183,17 +207,18 @@ export default function AccessibilityWidget() {
 
           <Link
             href="/accessibility"
-            onClick={closePanel}
+            onClick={() => setOpen(false)}
             className="mt-4 block text-center text-sm underline underline-offset-4"
           >
             הצהרת נגישות
           </Link>
-      </dialog>
+        </div>
+      ) : null}
 
       <button
         ref={buttonRef}
         type="button"
-        onClick={openPanel}
+        onClick={() => setOpen((current) => !current)}
         aria-label={open ? "סגירת כלי הנגישות" : "פתיחת כלי הנגישות"}
         aria-expanded={open}
         className="flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full border border-[#171717] bg-[#171717] text-[#f8f6f3] shadow-[0_10px_30px_rgba(23,23,23,0.24)] transition-transform hover:scale-105"
