@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import DialogClose from "./DialogClose";
 
 const navLinks = [
   { label: "NEW IN", href: "/#collection" },
@@ -16,16 +15,6 @@ const iconButtonClass =
 
 const iconClass =
   "h-[25px] w-[25px] fill-none stroke-current [stroke-width:1.5]";
-
-/* The menu is a modal dialog like every other popup on the
-   site (Shlomi, 2027-01-01): same padding top and bottom,
-   × on the left on the top line, and the site behind it
-   cannot scroll or be touched while it is open. Search is
-   NOT a dialog: Shlomi asked on 2027-01-01 to restore it
-   exactly as it was before that change — a simple panel
-   under the header, toggled by the search icon. */
-const sheetClass =
-  "nouni-dialog fixed inset-x-0 top-0 m-0 w-full max-w-none border-0 border-b border-[#d9d5cf] bg-white text-ink backdrop:bg-black/30";
 
 type HeaderProps = {
   query: string;
@@ -46,12 +35,6 @@ export default function Header({
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const menuRef = useRef<HTMLDialogElement>(null);
-
-  const openMenu = () => {
-    setSearchOpen(false);
-    if (!menuRef.current?.open) menuRef.current?.showModal();
-  };
 
   return (
     <>
@@ -61,7 +44,7 @@ export default function Header({
           aria-label="Menu"
           aria-expanded={menuOpen}
           aria-controls="primary-nav"
-          onClick={openMenu}
+          onClick={() => { setMenuOpen((open) => !open); setSearchOpen(false); }}
           className={`${iconButtonClass} justify-self-start wide:hidden`}
         >
           <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
@@ -70,13 +53,18 @@ export default function Header({
         </button>
 
         <nav
-          aria-label="Primary"
-          className="hidden text-xs whitespace-nowrap wide:flex wide:gap-[clamp(12px,1.5vw,25px)]"
+          id="primary-nav"
+          className={
+            menuOpen
+              ? "absolute top-full right-0 left-0 z-[5] flex flex-col gap-5 bg-white p-6 text-xs whitespace-nowrap wide:static wide:flex-row wide:gap-[clamp(12px,1.5vw,25px)] wide:bg-transparent wide:p-0"
+              : "hidden text-xs whitespace-nowrap wide:flex wide:gap-[clamp(12px,1.5vw,25px)]"
+          }
         >
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
+              onClick={() => setMenuOpen(false)}
               className="text-inherit no-underline hover:underline"
             >
               {link.label}
@@ -97,7 +85,7 @@ export default function Header({
             aria-label="Search"
             aria-expanded={searchOpen}
             aria-controls="search"
-            onClick={() => { setSearchOpen((open) => !open); menuRef.current?.close(); }}
+            onClick={() => { setSearchOpen((open) => !open); setMenuOpen(false); }}
             className={iconButtonClass}
           >
             <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
@@ -120,34 +108,6 @@ export default function Header({
           </button>
         </div>
       </header>
-
-      <dialog
-        ref={menuRef}
-        id="primary-nav"
-        aria-label="Menu"
-        onClose={() => setMenuOpen(false)}
-        onToggle={(event) => setMenuOpen(event.currentTarget.open)}
-        className={sheetClass}
-      >
-        <div className="nouni-dialog-head">
-          <form method="dialog">
-            <DialogClose type="submit" label="Close menu" />
-          </form>
-          <span />
-        </div>
-        <nav aria-label="Primary" className="flex flex-col gap-5 text-xs whitespace-nowrap">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => menuRef.current?.close()}
-              className="text-inherit no-underline hover:underline"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      </dialog>
 
       {searchOpen && (
         <div id="search" className="bg-white px-[4%] py-4">
