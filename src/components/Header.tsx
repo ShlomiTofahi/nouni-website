@@ -17,10 +17,13 @@ const iconButtonClass =
 const iconClass =
   "h-[25px] w-[25px] fill-none stroke-current [stroke-width:1.5]";
 
-/* Menu and search are modal dialogs like every other popup on
-   the site (Shlomi, 2027-01-01): same padding top and bottom,
-   × on the left on the top line, and the site behind them
-   cannot scroll or be touched while they are open. */
+/* The menu is a modal dialog like every other popup on the
+   site (Shlomi, 2027-01-01): same padding top and bottom,
+   × on the left on the top line, and the site behind it
+   cannot scroll or be touched while it is open. Search is
+   NOT a dialog: Shlomi asked on 2027-01-01 to restore it
+   exactly as it was before that change — a simple panel
+   under the header, toggled by the search icon. */
 const sheetClass =
   "nouni-dialog fixed inset-x-0 top-0 m-0 w-full max-w-none border-0 border-b border-[#d9d5cf] bg-white text-ink backdrop:bg-black/30";
 
@@ -44,18 +47,10 @@ export default function Header({
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const menuRef = useRef<HTMLDialogElement>(null);
-  const searchRef = useRef<HTMLDialogElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const openMenu = () => {
-    searchRef.current?.close();
+    setSearchOpen(false);
     if (!menuRef.current?.open) menuRef.current?.showModal();
-  };
-
-  const openSearch = () => {
-    menuRef.current?.close();
-    if (!searchRef.current?.open) searchRef.current?.showModal();
-    searchInputRef.current?.focus({ preventScroll: true });
   };
 
   return (
@@ -102,7 +97,7 @@ export default function Header({
             aria-label="Search"
             aria-expanded={searchOpen}
             aria-controls="search"
-            onClick={openSearch}
+            onClick={() => { setSearchOpen((open) => !open); menuRef.current?.close(); }}
             className={iconButtonClass}
           >
             <svg viewBox="0 0 24 24" className={iconClass} aria-hidden="true">
@@ -154,48 +149,37 @@ export default function Header({
         </nav>
       </dialog>
 
-      <dialog
-        ref={searchRef}
-        id="search"
-        aria-label="Search"
-        onClose={() => setSearchOpen(false)}
-        onToggle={(event) => setSearchOpen(event.currentTarget.open)}
-        className={sheetClass}
-      >
-        <div className="nouni-dialog-head">
-          <form method="dialog">
-            <DialogClose type="submit" label="Close search" />
-          </form>
-          <span />
+      {searchOpen && (
+        <div id="search" className="bg-white px-[4%] py-4">
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => onQueryChange(event.target.value)}
+            placeholder="Search the collection"
+            aria-label="Search products"
+            autoFocus
+            className="w-full border border-[#aaaaaa] p-3"
+          />
+          {query.trim() &&
+            (searchHits.length > 0 ? (
+              <ul className="m-0 list-none p-0">
+                {searchHits.map((hit) => (
+                  <li key={hit.id}>
+                    <Link
+                      href={hit.href}
+                      onClick={() => setSearchOpen(false)}
+                      className="block border-b border-[#ddd] py-3 text-inherit no-underline hover:underline"
+                    >
+                      {hit.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="m-0 py-3 text-sm">No products found.</p>
+            ))}
         </div>
-        <input
-          ref={searchInputRef}
-          type="search"
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Search the collection"
-          aria-label="Search products"
-          className="w-full border border-[#aaaaaa] p-3"
-        />
-        {query.trim() &&
-          (searchHits.length > 0 ? (
-            <ul className="m-0 list-none p-0">
-              {searchHits.map((hit) => (
-                <li key={hit.id}>
-                  <Link
-                    href={hit.href}
-                    onClick={() => searchRef.current?.close()}
-                    className="block border-b border-[#ddd] py-3 text-inherit no-underline hover:underline"
-                  >
-                    {hit.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="m-0 py-3 text-sm">No products found.</p>
-          ))}
-      </dialog>
+      )}
     </>
   );
 }
